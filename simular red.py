@@ -1,4 +1,5 @@
 import os
+import time
 os.system("cls")
 
 class Nodo:
@@ -8,6 +9,13 @@ class Nodo:
 
     def agregar_conexion(self, nodo):
         self.conexiones.append(nodo)
+    
+    def eliminar_conexion(self, nodo):
+        self.conexiones.remove(nodo)
+        time.sleep(3)
+        print(f"Comunicación perdida y reconexión dinámica de {nodo.nombre}")
+        time.sleep(3)
+        print(f"Hola de nuevo {self.nombre}")
 
     def enviar_mensaje(self, mensaje):
         print(f"{self.nombre} envía: '{mensaje}'")
@@ -28,3 +36,5 @@ servidor.agregar_conexion(cliente2)
 servidor.agregar_conexion(cliente3)
 
 servidor.enviar_mensaje("Hola clientes, este es el servidor.")
+
+servidor.eliminar_conexion(cliente1)
